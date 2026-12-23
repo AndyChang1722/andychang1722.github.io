@@ -26,7 +26,7 @@
 </header>
 
 <nav aria-label="本頁章節"><div class="wrap scroll">
- <a href="#song">{% if page.lyric_ko %}歌詞{% else %}歌曲{% endif %}與 MV</a><a href="#grammar">文法重點</a><a href="#examples">生活例句</a><a href="#vocab">單字表</a>
+ <a href="#song">{% if page.lyric_ko %}歌詞{% else %}歌曲{% endif %}與 MV</a><a href="#vocab">單字表</a><a href="#examples">生活例句</a><a href="#grammar">文法重點</a>
 </div></nav>
 
 <main>
@@ -55,8 +55,10 @@
  </div>
 </div></section>
 
-<section id="grammar"><div class="wrap">
-{{ content }}
+<section id="vocab"><div class="wrap">
+ <h2>單字表</h2>
+ <p class="sub">點一下可以聽發音。</p>
+ <div class="vgrid" id="vList"></div>
 </div></section>
 
 <section id="examples"><div class="wrap">
@@ -66,10 +68,8 @@
  <div class="ex" id="exList"></div>
 </div></section>
 
-<section id="vocab"><div class="wrap">
- <h2>單字表</h2>
- <p class="sub">點一下可以聽發音。</p>
- <div class="vgrid" id="vList"></div>
+<section id="grammar"><div class="wrap">
+{{ content }}
 </div></section>
 </main>
 
