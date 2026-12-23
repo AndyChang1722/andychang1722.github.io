@@ -26,18 +26,23 @@
 </header>
 
 <nav aria-label="本頁章節"><div class="wrap scroll">
- <a href="#song">歌詞與 MV</a><a href="#grammar">文法重點</a><a href="#examples">生活例句</a><a href="#vocab">單字表</a>
+ <a href="#song">{% if page.lyric_ko %}歌詞{% else %}歌曲{% endif %}與 MV</a><a href="#grammar">文法重點</a><a href="#examples">生活例句</a><a href="#vocab">單字表</a>
 </div></nav>
 
 <main>
 <section id="song"><div class="wrap">
- <h2>這一句在講什麼</h2>
+ <h2>{% if page.lyric_ko %}這一句在講什麼{% else %}這首歌在講什麼{% endif %}</h2>
  <div class="two">
   <div class="lyric">
+   {% if page.lyric_ko %}
    <div class="lbl">本課引用的歌詞</div>
    <div class="slot ko" style="color:var(--ink);font-size:18px;font-weight:700;line-height:1.6">{{ page.lyric_ko }}</div>
    <div class="slot" style="margin-top:-4px;color:var(--ink)">{{ page.lyric_zh }}</div>
    <p class="note" style="margin:0 0 12px">{{ page.lyric_note }}</p>
+   {% else %}
+   <div class="lbl">歌名小教室</div>
+   <p style="margin:12px 0">{{ page.lyric_note }}</p>
+   {% endif %}
    <p style="margin:0">{{ page.context }}</p>
   </div>
   <div>

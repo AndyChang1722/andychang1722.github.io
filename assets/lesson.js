@@ -30,7 +30,7 @@ if(traits.length&&$('chips')){
   const parts=sel.map((t,i)=>i<sel.length-1?esc(t.go):`<mark>${esc(t.m)}</mark>`);
   $('outK').innerHTML=esc(B.koBefore||'')+parts.join(' ')+esc(B.koAfter||'');
   const z=sel.map(t=>t.z);
-  const zj=z.length>1?z.slice(0,-1).join('、')+'又'+z[z.length-1]:z[0];
+  const zj=z.length>1?z.slice(0,-1).join(B.zhSep||'、')+(B.zhLast||'又')+z[z.length-1]:z[0];
   $('outZ').textContent=(B.zhBefore||'')+zj+(B.zhAfter||'');
  };
  $('chips').addEventListener('click',e=>{
@@ -59,7 +59,7 @@ if(/^[A-Za-z0-9_-]{11}$/.test(MV.id||'')){
  let loop=en>st,player=null,timer=null;
  const note=$('mvNote');
  const fmt=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
- note.innerHTML=en>st?`<span class="row" style="margin:0"><button type="button" class="btn" id="loopBtn" aria-pressed="true">重複這句：開</button><button type="button" class="btn ghost" id="againBtn">從這句重播</button></span><span style="display:block;margin-top:6px">${fmt(st)} 到 ${fmt(en)} 會反覆播放，關掉就能繼續往下看。</span>`:'影片會從引用的那一句開始播。';
+ note.innerHTML=en>st?`<span class="row" style="margin:0"><button type="button" class="btn" id="loopBtn" aria-pressed="true">重複這句：開</button><button type="button" class="btn ghost" id="againBtn">從這句重播</button></span><span style="display:block;margin-top:6px">${fmt(st)} 到 ${fmt(en)} 會反覆播放，關掉就能繼續往下看。</span>`:(st>0?'影片會從引用的那一句開始播。':'');
  const tick=()=>{if(!player||!loop)return;try{const t=player.getCurrentTime();if(t>=en||t<st-1)player.seekTo(st,true)}catch(e){}};
  window.onYouTubeIframeAPIReady=()=>{
   player=new YT.Player('ytp',{host:'https://www.youtube-nocookie.com',videoId:MV.id,
