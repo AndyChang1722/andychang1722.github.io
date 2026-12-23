@@ -86,7 +86,7 @@ section .sub{color:var(--soft);margin:0 0 24px;max-width:46em}
 .mv .t{font-weight:700}
 .mv .s{font-size:13px;opacity:.85;margin-top:4px}
 .bar{position:absolute;left:0;right:0;bottom:0;height:6px;background:#ffffff33}
-.mv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mv #ytp,.mv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .bar i{position:absolute;left:0;top:0;bottom:0;width:38%;background:#ff0033}
 .note{font-size:14px;color:var(--soft);margin-top:10px}
 .warn{display:inline-block;background:var(--sun);color:#2a0a18;font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px;margin-right:6px}
@@ -312,8 +312,9 @@ footer p{max-width:60em}
 /* 【要改的地方 2】官方 MV 設定
    id：YouTube 網址 watch?v= 後面那串，例如 watch?v=abc123XYZ 就填 'abc123XYZ'
    start：引用那一句從第幾秒開始，例如 1 分 05 秒就填 65
+   end：那一句在第幾秒結束，開啟「重複這句」時會在 start 和 end 之間反覆播
    請用歌手或唱片公司官方頻道的影片。 */
-const MV={id:'NPqtL1dtrlA',start:33};
+const MV={id:'NPqtL1dtrlA',start:33,end:41};
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -463,14 +464,27 @@ $('vList').addEventListener('click',e=>{const b=e.target.closest('.v');if(b)say(
 $('joinBtn').addEventListener('click',()=>{$('joinNote').textContent='這是示範按鈕，正式網站會在這裡接上付款或會員系統。'});
 
 if(/^[A-Za-z0-9_-]{11}$/.test(MV.id)){
- const f=document.createElement('iframe');
- f.src='https://www.youtube-nocookie.com/embed/'+MV.id+'?start='+(parseInt(MV.start,10)||0)+'&rel=0';
- f.title='BESTie Love Options 官方 MV';
- f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
- f.referrerPolicy='strict-origin-when-cross-origin';
- f.allowFullscreen=true;
- const mv=$('mv');mv.innerHTML='';mv.removeAttribute('role');mv.removeAttribute('aria-label');mv.appendChild(f);
- $('mvNote').textContent='影片會從引用的那一句開始播。';
+ const st=parseInt(MV.start,10)||0,en=parseInt(MV.end,10)||0;
+ const mv=$('mv');mv.innerHTML='<div id="ytp"></div>';mv.removeAttribute('role');mv.removeAttribute('aria-label');
+ let loop=en>st,player=null,timer=null;
+ const note=$('mvNote');
+ const fmt=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
+ note.innerHTML=en>st?`<span class="row" style="margin:0"><button type="button" class="btn" id="loopBtn" aria-pressed="true">重複這句：開</button><button type="button" class="btn ghost" id="againBtn">從這句重播</button></span><span style="display:block;margin-top:6px">${fmt(st)} 到 ${fmt(en)} 會反覆播放，關掉就能繼續往下看。</span>`:'影片會從引用的那一句開始播。';
+ const tick=()=>{if(!player||!loop)return;try{const t=player.getCurrentTime();if(t>=en||t<st-1)player.seekTo(st,true)}catch(e){}};
+ window.onYouTubeIframeAPIReady=()=>{
+  player=new YT.Player('ytp',{host:'https://www.youtube-nocookie.com',videoId:MV.id,
+   playerVars:{start:st,rel:0,playsinline:1},
+   events:{onStateChange:e=>{
+    if(e.data===YT.PlayerState.PLAYING){clearInterval(timer);timer=setInterval(tick,200)}
+    else{clearInterval(timer);if(e.data===YT.PlayerState.ENDED&&loop){player.seekTo(st,true);player.playVideo()}}
+   }}});
+  const f=player.getIframe&&player.getIframe();if(f)f.title='BESTie Love Options 官方 MV';
+ };
+ const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc);
+ if(en>st){
+  $('loopBtn').addEventListener('click',e=>{loop=!loop;e.currentTarget.setAttribute('aria-pressed',loop);e.currentTarget.textContent='重複這句：'+(loop?'開':'關');e.currentTarget.classList.toggle('ghost',!loop)});
+  $('againBtn').addEventListener('click',()=>{if(player){try{player.seekTo(st,true);player.playVideo()}catch(e){}}});
+ }
 }
 function renderAll(){renderChips();renderConv();renderZ();renderQuiz()}
 const hot=window.claude?.hot;
