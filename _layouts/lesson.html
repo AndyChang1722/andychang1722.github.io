@@ -1,0 +1,76 @@
+{% include head.html %}
+<body>
+<header>
+ <div class="wrap hero">
+  <div>
+   <a class="back" href="{{ '/' | relative_url }}">← 所有文章</a><br>
+   <span class="tag">{{ site.title }} · 第 {{ page.lesson }} 課 · 約 {{ page.minutes | default: 5 }} 分鐘</span>
+   <h1><span class="ko">{{ page.grammar }}</span>{{ page.headline }}</h1>
+   <p class="lead">{{ page.lead }}</p>
+   <div class="meta">
+    <span><b>歌手</b> {{ page.artist }}</span>
+    <span><b>歌曲</b> {{ page.song }}</span>
+    <span><b>程度</b> {{ page.level }}</span>
+   </div>
+  </div>
+  {% if page.traits %}
+  <div class="builder" id="builder">
+   <h2>{{ page.builder.title }}</h2>
+   <p class="hint">點 1 到 3 個選項，下面會用這課的文法幫你造句。</p>
+   <div class="chips" id="chips"></div>
+   <div class="out" aria-live="polite"><div class="k ko" id="outK"></div><div class="z" id="outZ"></div></div>
+   <div class="row"><button class="btn" id="sayOut" type="button">聽這句</button><button class="btn ghost" id="clearOut" type="button">重選</button></div>
+  </div>
+  {% endif %}
+ </div>
+</header>
+
+<nav aria-label="本頁章節"><div class="wrap scroll">
+ <a href="#song">歌詞與 MV</a><a href="#grammar">文法重點</a><a href="#examples">生活例句</a><a href="#vocab">單字表</a>
+</div></nav>
+
+<main>
+<section id="song"><div class="wrap">
+ <h2>這一句在講什麼</h2>
+ <div class="two">
+  <div class="lyric">
+   <div class="lbl">本課引用的歌詞</div>
+   <div class="slot ko" style="color:var(--ink);font-size:18px;font-weight:700;line-height:1.6">{{ page.lyric_ko }}</div>
+   <div class="slot" style="margin-top:-4px;color:var(--ink)">{{ page.lyric_zh }}</div>
+   <p class="note" style="margin:0 0 12px">{{ page.lyric_note }}</p>
+   <p style="margin:0">{{ page.context }}</p>
+  </div>
+  <div>
+   <div class="mv" id="mv" role="img" aria-label="官方 MV">
+    <div class="in"><div class="play"></div><div class="t">官方 MV 載入中</div></div>
+    <div class="bar"><i></i></div>
+   </div>
+   <p class="note" id="mvNote"></p>
+  </div>
+ </div>
+</div></section>
+
+<section id="grammar"><div class="wrap">
+{{ content }}
+</div></section>
+
+<section id="examples"><div class="wrap">
+ <h2>生活例句</h2>
+ <p class="sub">全部是自編例句，不是歌詞。先遮住中文試著自己翻，再按「聽」跟著唸。</p>
+ <div class="row" style="margin:0 0 16px"><button class="btn ghost" id="toggleZ" type="button" aria-pressed="false">遮住中文</button></div>
+ <div class="ex" id="exList"></div>
+</div></section>
+
+<section id="vocab"><div class="wrap">
+ <h2>單字表</h2>
+ <p class="sub">點一下可以聽發音。</p>
+ <div class="vgrid" id="vList"></div>
+</div></section>
+</main>
+
+<div id="toast" role="status" hidden></div>
+{% include footer.html %}
+<script id="lesson-data" type="application/json">{"mv":{"id":{{ page.mv.id | jsonify }},"start":{{ page.mv.start | default: 0 }},"end":{{ page.mv.end | default: 0 }},"title":{{ page.mv.title | jsonify }}},"builder":{{ page.builder | jsonify }},"traits":{{ page.traits | jsonify }},"examples":{{ page.examples | jsonify }},"vocab":{{ page.vocab | jsonify }}}</script>
+<script src="{{ '/assets/lesson.js' | relative_url }}"></script>
+</body>
+</html>
