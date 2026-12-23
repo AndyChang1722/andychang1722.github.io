@@ -37,7 +37,7 @@
    {% if page.lyric_ko %}
    <div class="lbl">本課引用的歌詞</div>
    <div class="slot ko" style="color:var(--ink);font-size:18px;font-weight:700;line-height:1.6">{{ page.lyric_ko }}</div>
-   <div class="slot" style="margin-top:-4px;color:var(--ink)">{{ page.lyric_zh }}</div>
+   {% if page.lyric_zh and page.lyric_zh != "" %}<div class="slot" style="margin-top:-4px;color:var(--ink)">{{ page.lyric_zh }}</div>{% endif %}
    <p class="note" style="margin:0 0 12px">{{ page.lyric_note }}</p>
    {% else %}
    <div class="lbl">歌名小教室</div>
