@@ -184,7 +184,7 @@ footer p{max-width:60em}
 </header>
 
 <nav aria-label="本頁章節"><div class="wrap scroll">
- <a href="#song">歌詞與 MV</a><a href="#grammar">文法重點</a><a href="#rules">變化規則</a><a href="#examples">生活例句</a><a href="#vocab">單字表</a><a href="#members">會員練習</a>
+ <a href="#song">歌詞與 MV</a><a href="#grammar">文法重點</a><a href="#examples">生活例句</a><a href="#vocab">單字表</a><a href="#members">會員練習</a>
 </div></nav>
 
 <main>
@@ -232,22 +232,9 @@ footer p{max-width:60em}
    <div>笑 → 常笑的人</div>
    <ul class="steps">
     <li><span class="n">1</span><span>動詞的現在式，不管母音或子音結尾，一律加 <span class="ko">는</span>。</span></li>
-    <li><span class="n">2</span><span>動詞的過去式改加 <span class="ko">ㄴ / 은</span>：<span class="ko">만나다 → 만난 사람</span>（遇見過的人）。</span></li>
+    <li><span class="n">2</span><span><span class="ko">재미있다、맛있다</span> 這種 있다 結尾的字也加 <span class="ko">는</span>：<span class="ko">재미있는 사람</span>（有趣的人）。</span></li>
     <li><span class="n">3</span><span>要串好幾個條件時，前面用 <span class="ko">-고</span>，最後一個才變冠形詞：<span class="ko">착하고 잘 웃는 사람</span>。</span></li>
    </ul>
-  </div>
- </div>
-</div></section>
-
-<section id="rules"><div class="wrap">
- <h2>變化規則一次看</h2>
- <p class="sub">最容易錯的是 있다／없다 結尾和 ㅂ 不規則，記住這幾行就夠用。</p>
- <div>
-  <div class="card" style="max-width:760px">
-   <table class="stack">
-    <thead><tr><th>類型</th><th>怎麼變</th><th>例子</th></tr></thead>
-    <tbody id="ruleRows"></tbody>
-   </table>
   </div>
  </div>
 </div></section>
@@ -309,13 +296,6 @@ const traits=[
  {go:'마음이 따뜻하고',m:'마음이 따뜻한',z:'心地溫暖'}
 ];
 
-const rules=[
- ['形容詞・現在','母音結尾 +ㄴ，子音結尾 +은','예쁘다 → 예쁜 / 작다 → 작은'],
- ['있다・없다 結尾','一律 +는','재미있다 → 재미있는 / 맛없다 → 맛없는'],
- ['動詞・現在','一律 +는','웃다 → 웃는 / 가다 → 가는'],
- ['ㅂ 不規則','ㅂ 變 우 再加 ㄴ','귀엽다 → 귀여운 / 덥다 → 더운']
-];
-
 const examples=[
  {k:'저는 잘 <u>웃는</u> 사람이 좋아요.',z:'我喜歡常笑的人。'},
  {k:'제 이상형은 요리를 <u>잘하는</u> 사람이에요.',z:'我的理想型是很會做菜的人。'},
@@ -363,7 +343,6 @@ $('chips').addEventListener('click',e=>{
 $('sayOut').addEventListener('click',()=>say($('outK').textContent.replace('？','')));
 $('clearOut').addEventListener('click',()=>{S.sel=[];renderChips()});
 
-$('ruleRows').innerHTML=rules.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="ko">${esc(r[2])}</td></tr>`).join('');
 
 
 $('exList').innerHTML=examples.map((x,i)=>`<div class="exi"><div class="k ko">${x.k}</div><div class="z">${esc(x.z)}</div><button type="button" class="btn ghost say" data-i="${i}" aria-label="聽第 ${i+1} 句">聽</button></div>`).join('');
