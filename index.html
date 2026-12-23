@@ -157,7 +157,7 @@ footer p{max-width:60em}
 <header>
  <div class="wrap hero">
   <div>
-   <span class="tag">一首歌一個文法 · 第 1 課</span>
+   <span class="tag">一首歌一個文法 · 第 1 課 · 約 5 分鐘</span>
    <h1><span class="ko">-(으)ㄴ/는 사람</span>用 Love Options 說出你的理想型</h1>
    <p class="lead">這首歌在一條一條列出「我想要什麼樣的對象」，正好用來學韓文最常用的句型之一：把形容詞和動詞變成「……的人」。</p>
    <div class="meta">
@@ -184,7 +184,7 @@ footer p{max-width:60em}
 </header>
 
 <nav aria-label="本頁章節"><div class="wrap scroll">
- <a href="#song">歌詞與 MV</a><a href="#grammar">文法重點</a><a href="#rules">變化規則</a><a href="#examples">生活例句</a><a href="#quiz">小測驗</a><a href="#vocab">單字表</a><a href="#members">會員練習</a>
+ <a href="#song">歌詞與 MV</a><a href="#grammar">文法重點</a><a href="#rules">變化規則</a><a href="#examples">生活例句</a><a href="#vocab">單字表</a><a href="#members">會員練習</a>
 </div></nav>
 
 <main>
@@ -241,22 +241,13 @@ footer p{max-width:60em}
 
 <section id="rules"><div class="wrap">
  <h2>變化規則一次看</h2>
- <p class="sub">最容易錯的是 있다／없다 結尾、ㄹ 語幹和 ㅂ 不規則。下面可以挑字自己試。</p>
- <div class="two">
-  <div class="card">
+ <p class="sub">最容易錯的是 있다／없다 結尾和 ㅂ 不規則，記住這幾行就夠用。</p>
+ <div>
+  <div class="card" style="max-width:760px">
    <table class="stack">
     <thead><tr><th>類型</th><th>怎麼變</th><th>例子</th></tr></thead>
     <tbody id="ruleRows"></tbody>
    </table>
-  </div>
-  <div class="card">
-   <div style="font-weight:700">變化練習機</div>
-   <div class="conv">
-    <select id="word" aria-label="單字"></select>
-    <select id="tense" aria-label="時態"><option value="now">現在</option><option value="past">過去</option></select>
-   </div>
-   <div class="res ko" id="res" aria-live="polite"></div>
-   <div class="why" id="why"></div>
   </div>
  </div>
 </div></section>
@@ -268,13 +259,6 @@ footer p{max-width:60em}
  <div class="ex" id="exList"></div>
 </div></section>
 
-<section id="quiz"><div class="wrap">
- <h2>小測驗</h2>
- <p class="sub">6 題，點選答案馬上看解說。</p>
- <div class="score"><div class="meter"><i id="meter"></i></div><b id="scoreTxt">0 / 6</b><button class="btn ghost" id="resetQ" type="button">重新作答</button></div>
- <div id="qList"></div>
-</div></section>
-
 <section id="vocab"><div class="wrap">
  <h2>單字表</h2>
  <p class="sub">描述理想型最常用的字，點一下可以聽發音。</p>
@@ -284,20 +268,13 @@ footer p{max-width:60em}
 <section id="members"><div class="wrap">
  <h2>會員練習</h2>
  <p class="sub">之後可以把站長自己寫的進階練習鎖給會員。鎖的只有練習和筆記，MV 本身不能拿來收費。</p>
- <div class="two">
+ <div style="max-width:560px">
   <div class="card lock">
    <div class="blur">
     <b>進階：-던 사람（回想過去的人）</b>
     <p>내가 좋아하던 사람 / 자주 가던 카페 ……共 12 題造句練習，附錄音範例和常見錯誤解析。</p>
    </div>
    <div class="over"><div><b>會員限定</b>示範用，按鈕不會收費<div class="row" style="justify-content:center"><button class="btn" type="button" id="joinBtn">加入會員</button></div><div class="note" id="joinNote" aria-live="polite"></div></div></div>
-  </div>
-  <div class="card lock">
-   <div class="blur">
-    <b>寫作挑戰：用 50 字介紹你的理想型</b>
-    <p>站長逐句批改，回覆修改建議與更自然的說法。每月 2 次。</p>
-   </div>
-   <div class="over"><div><b>會員限定</b>示範用</div></div>
   </div>
  </div>
 </div></section>
@@ -336,48 +313,20 @@ const rules=[
  ['形容詞・現在','母音結尾 +ㄴ，子音結尾 +은','예쁘다 → 예쁜 / 작다 → 작은'],
  ['있다・없다 結尾','一律 +는','재미있다 → 재미있는 / 맛없다 → 맛없는'],
  ['動詞・現在','一律 +는','웃다 → 웃는 / 가다 → 가는'],
- ['動詞・過去','母音結尾 +ㄴ，子音結尾 +은','만나다 → 만난 / 읽다 → 읽은'],
- ['ㄹ 語幹','ㄹ 脫落再接','살다 → 사는 / 길다 → 긴'],
- ['ㅂ 不規則','ㅂ 變 우 再加 ㄴ','귀엽다 → 귀여운 / 덥다 → 더운'],
- ['名詞','+인','학생 → 학생인 사람']
-];
-
-const words=[
- {w:'착하다',t:'形容詞',now:'착한',r:'形容詞現在式，하 是母音結尾，加 ㄴ。'},
- {w:'작다',t:'形容詞',now:'작은',r:'形容詞現在式，작 是子音結尾，加 은。'},
- {w:'재미있다',t:'形容詞',now:'재미있는',r:'있다 結尾的字一律加 는，不加 은。'},
- {w:'귀엽다',t:'形容詞',now:'귀여운',r:'ㅂ 不規則：ㅂ 變成 우，再加 ㄴ。'},
- {w:'길다',t:'形容詞',now:'긴',r:'ㄹ 語幹：遇到 ㄴ 時 ㄹ 脫落，길 → 기 + ㄴ。'},
- {w:'웃다',t:'動詞',now:'웃는',past:'웃은',r:'動詞現在式加 는；過去式子音結尾加 은。'},
- {w:'만나다',t:'動詞',now:'만나는',past:'만난',r:'動詞現在式加 는；過去式母音結尾加 ㄴ。'},
- {w:'살다',t:'動詞',now:'사는',past:'산',r:'ㄹ 語幹：接 는 或 ㄴ 時 ㄹ 都會脫落。'},
- {w:'좋아하다',t:'動詞',now:'좋아하는',past:'좋아한',r:'動詞現在式加 는；過去式母音結尾加 ㄴ。'},
- {w:'잘생기다',t:'動詞',now:'잘생긴',past:'잘생긴',r:'잘생기다 中文像形容詞，但韓文是動詞，描述外表時習慣用 잘생긴（過去式形）。'}
+ ['ㅂ 不規則','ㅂ 變 우 再加 ㄴ','귀엽다 → 귀여운 / 덥다 → 더운']
 ];
 
 const examples=[
  {k:'저는 잘 <u>웃는</u> 사람이 좋아요.',z:'我喜歡常笑的人。'},
  {k:'제 이상형은 요리를 <u>잘하는</u> 사람이에요.',z:'我的理想型是很會做菜的人。'},
- {k:'키가 <u>큰</u> 사람보다 마음이 <u>따뜻한</u> 사람이 좋아요.',z:'比起個子高的人，我更喜歡心地溫暖的人。'},
- {k:'어제 카페에서 <u>만난</u> 사람 기억나?',z:'你記得昨天在咖啡廳遇到的那個人嗎？'},
- {k:'연락을 자주 <u>하는</u> 사람이 좋아.',z:'我喜歡常常聯絡的人。（半語）'},
- {k:'우리 반에 서울에 <u>사는</u> 친구가 있어요.',z:'我們班上有住在首爾的朋友。'}
-];
-
-const quiz=[
- {q:'「善良的人」怎麼說？',o:['착하는 사람','착한 사람','착은 사람'],a:1,e:'착하다 是形容詞，現在式母音結尾加 ㄴ → 착한。'},
- {q:'「住在首爾的人」怎麼說？',o:['서울에 살는 사람','서울에 산 사람','서울에 사는 사람'],a:2,e:'살다 是 ㄹ 語幹動詞，現在式接 는 時 ㄹ 脫落 → 사는。산 是過去式「住過的」。'},
- {q:'「有趣的人」怎麼說？',o:['재미있는 사람','재미있은 사람','재미있ㄴ 사람'],a:0,e:'있다／없다 結尾的形容詞，一律加 는。'},
- {q:'「長得帥的人」怎麼說？',o:['잘생기는 사람','잘생긴 사람','잘생겨는 사람'],a:1,e:'잘생기다 是動詞，描述外表習慣用 잘생긴。這是很常見的陷阱。'},
- {q:'「可愛的人」怎麼說？',o:['귀엽은 사람','귀엽는 사람','귀여운 사람'],a:2,e:'ㅂ 不規則：귀엽 → 귀여우 + ㄴ → 귀여운。'},
- {q:'「昨天遇到的人」：어제 ___ 사람',o:['만나는','만난','만날'],a:1,e:'過去發生的動作用過去式冠形詞，만나 母音結尾加 ㄴ → 만난。'}
+ {k:'키가 <u>큰</u> 사람보다 마음이 <u>따뜻한</u> 사람이 좋아요.',z:'比起個子高的人，我更喜歡心地溫暖的人。'}
 ];
 
 const vocab=[
- ['이상형','理想型'],['조건','條件'],['착하다','善良'],['다정하다','溫柔體貼'],['자상하다','細心體貼'],['키가 크다','個子高'],['잘생기다','長得帥'],['귀엽다','可愛'],['웃다','笑'],['연락하다','聯絡'],['마음','心、心地'],['따뜻하다','溫暖'],['배려하다','體貼照顧別人'],['찾다','找、尋找']
+ ['이상형','理想型'],['착하다','善良'],['다정하다','溫柔體貼'],['키가 크다','個子高'],['닮다','長得像'],['이해하다','理解、體諒'],['마음','心、心地'],['따뜻하다','溫暖']
 ];
 
-let S={sel:[],ans:{},hideZ:false,word:0,tense:'now'};
+let S={sel:[],hideZ:false};
 
 let koVoice=null;
 function pickVoice(){try{koVoice=speechSynthesis.getVoices().find(v=>/^ko/i.test(v.lang))||null}catch(e){koVoice=null}}
@@ -416,47 +365,12 @@ $('clearOut').addEventListener('click',()=>{S.sel=[];renderChips()});
 
 $('ruleRows').innerHTML=rules.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="ko">${esc(r[2])}</td></tr>`).join('');
 
-$('word').innerHTML=words.map((w,i)=>`<option value="${i}">${esc(w.w)}（${esc(w.t)}）</option>`).join('');
-function renderConv(){
- const w=words[S.word];
- $('word').value=S.word;
- const t=$('tense');
- t.disabled=w.t!=='動詞';
- if(w.t!=='動詞')S.tense='now';
- t.value=S.tense;
- const f=S.tense==='past'?w.past:w.now;
- $('res').innerHTML=`${esc(w.w)}<span class="arrow">→</span>${esc(f)} 사람`;
- $('why').textContent=w.r+(w.t!=='動詞'?'（形容詞沒有過去式冠形詞的常見用法，這裡只練現在式。）':'');
-}
-$('word').addEventListener('change',e=>{S.word=+e.target.value;renderConv()});
-$('tense').addEventListener('change',e=>{S.tense=e.target.value;renderConv()});
 
 $('exList').innerHTML=examples.map((x,i)=>`<div class="exi"><div class="k ko">${x.k}</div><div class="z">${esc(x.z)}</div><button type="button" class="btn ghost say" data-i="${i}" aria-label="聽第 ${i+1} 句">聽</button></div>`).join('');
 $('exList').addEventListener('click',e=>{const b=e.target.closest('.say');if(b)say(examples[+b.dataset.i].k)});
 function renderZ(){$('examples').classList.toggle('hide-z',S.hideZ);$('toggleZ').setAttribute('aria-pressed',S.hideZ);$('toggleZ').textContent=S.hideZ?'顯示中文':'遮住中文'}
 $('toggleZ').addEventListener('click',()=>{S.hideZ=!S.hideZ;renderZ()});
 
-function renderQuiz(){
- $('qList').innerHTML=quiz.map((q,i)=>{
-  const a=S.ans[i];
-  const opts=q.o.map((o,j)=>{
-   let c='opt';
-   if(a!==undefined){if(j===q.a)c+=' right';else if(j===a)c+=' wrong'}
-   return `<button type="button" class="${c}" data-q="${i}" data-j="${j}" ${a!==undefined?'aria-disabled="true"':''}>${esc(o)}</button>`;
-  }).join('');
-  const fb=a===undefined?'':`<div class="fb ${a===q.a?'ok':'no'}">${a===q.a?'答對了。':'再看一下：'}${esc(q.e)}</div>`;
-  return `<div class="q"><div class="qt">${i+1}. ${esc(q.q)}</div><div class="opts">${opts}</div>${fb}</div>`;
- }).join('');
- const right=Object.entries(S.ans).filter(([i,a])=>quiz[i].a===a).length;
- $('scoreTxt').textContent=`${right} / ${quiz.length}`;
- $('meter').style.width=(right/quiz.length*100)+'%';
-}
-$('qList').addEventListener('click',e=>{
- const b=e.target.closest('.opt');if(!b)return;
- const i=+b.dataset.q;if(S.ans[i]!==undefined)return;
- S.ans[i]=+b.dataset.j;renderQuiz();
-});
-$('resetQ').addEventListener('click',()=>{S.ans={};renderQuiz()});
 
 $('vList').innerHTML=vocab.map((v,i)=>`<button type="button" class="v" data-i="${i}" style="text-align:left;font:inherit;color:inherit;cursor:pointer"><div class="k ko">${esc(v[0])}</div><div class="z">${esc(v[1])}</div></button>`).join('');
 $('vList').addEventListener('click',e=>{const b=e.target.closest('.v');if(b)say(vocab[+b.dataset.i][0])});
@@ -486,7 +400,7 @@ if(/^[A-Za-z0-9_-]{11}$/.test(MV.id)){
   $('againBtn').addEventListener('click',()=>{if(player){try{player.seekTo(st,true);player.playVideo()}catch(e){}}});
  }
 }
-function renderAll(){renderChips();renderConv();renderZ();renderQuiz()}
+function renderAll(){renderChips();renderZ()}
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>S);
 const start=d=>{if(d&&typeof d==='object'&&Array.isArray(d.sel))S=Object.assign(S,d);renderAll()};
