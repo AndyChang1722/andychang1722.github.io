@@ -76,6 +76,7 @@ section .sub{color:var(--soft);margin:0 0 24px;max-width:46em}
 .lyric .lbl{font-weight:700;color:var(--rasp)}
 :root[data-theme=dark] .lyric .lbl{color:#ff8fb6}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lyric .lbl{color:#ff8fb6}}
+.slot mark{background:var(--sun);color:#2a0a18;border-radius:4px;padding:0 2px}
 .slot{margin:12px 0;padding:14px;border-radius:12px;background:var(--pink);color:var(--soft);font-size:15px}
 .mv{border-radius:18px;overflow:hidden;background:#140209;color:#fff;aspect-ratio:16/9;position:relative;display:grid;place-items:center;text-align:center}
 .mv::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 30%,#c2185b 0,transparent 55%),radial-gradient(circle at 75% 70%,#ffd23f55 0,transparent 50%)}
@@ -194,8 +195,9 @@ footer p{max-width:60em}
   <div class="lyric">
    <div class="lbl">本課引用的歌詞（1–2 句）</div>
    <!-- 【要改的地方 1】把下面兩行換成你挑的歌詞和你的翻譯 -->
-   <div class="slot ko" id="lyricKo">這裡放你選的 1 到 2 句韓文歌詞</div>
-   <div class="slot" id="lyricZh" style="margin-top:-4px">這裡放你自己的中文翻譯</div>
+   <div class="slot ko" id="lyricKo" style="color:var(--ink);font-size:18px;font-weight:700;line-height:1.6">키 조금 크<mark>고</mark> 강동원 살짝 닮<mark>고</mark>, 여자 맘을 조금만 <mark>이해해주는</mark> 그런 사람</div>
+   <div class="slot" id="lyricZh" style="margin-top:-4px;color:var(--ink)">個子稍微高一點，有點像姜東元，願意稍微體諒女生心情的那種人</div>
+   <p class="note" style="margin:0 0 12px">前兩個條件用 <span class="ko">-고</span> 串起來，最後一個 <span class="ko">이해해주다</span> 是動詞，所以變成 <span class="ko">이해해주는</span> 再接 <span class="ko">사람</span>。這正是這課的句型。</p>
    <p style="margin:0">整首歌的情境是女生在列她理想對象的條件，還提到了演員宋慧喬。2026 年 12 月，TWS 在音樂節目上翻唱，改成男生回答「我就是你在找的那個人」。這種「列條件」的句子，幾乎都靠這課的文法撐起來。</p>
   </div>
   <div>
