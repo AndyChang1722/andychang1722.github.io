@@ -184,7 +184,7 @@ footer p{max-width:60em}
 </header>
 
 <nav aria-label="本頁章節"><div class="wrap scroll">
- <a href="#song">歌詞與 MV</a><a href="#grammar">文法重點</a><a href="#examples">生活例句</a><a href="#vocab">單字表</a><a href="#members">會員練習</a>
+ <a href="#song">歌詞與 MV</a><a href="#grammar">文法重點</a><a href="#examples">生活例句</a><a href="#vocab">單字表</a>
 </div></nav>
 
 <main>
@@ -252,19 +252,6 @@ footer p{max-width:60em}
  <div class="vgrid" id="vList"></div>
 </div></section>
 
-<section id="members"><div class="wrap">
- <h2>會員練習</h2>
- <p class="sub">之後可以把站長自己寫的進階練習鎖給會員。鎖的只有練習和筆記，MV 本身不能拿來收費。</p>
- <div style="max-width:560px">
-  <div class="card lock">
-   <div class="blur">
-    <b>進階：-던 사람（回想過去的人）</b>
-    <p>내가 좋아하던 사람 / 자주 가던 카페 ……共 12 題造句練習，附錄音範例和常見錯誤解析。</p>
-   </div>
-   <div class="over"><div><b>會員限定</b>示範用，按鈕不會收費<div class="row" style="justify-content:center"><button class="btn" type="button" id="joinBtn">加入會員</button></div><div class="note" id="joinNote" aria-live="polite"></div></div></div>
-  </div>
- </div>
-</div></section>
 </main>
 
 <div id="toast" role="status" hidden></div>
@@ -354,7 +341,6 @@ $('toggleZ').addEventListener('click',()=>{S.hideZ=!S.hideZ;renderZ()});
 $('vList').innerHTML=vocab.map((v,i)=>`<button type="button" class="v" data-i="${i}" style="text-align:left;font:inherit;color:inherit;cursor:pointer"><div class="k ko">${esc(v[0])}</div><div class="z">${esc(v[1])}</div></button>`).join('');
 $('vList').addEventListener('click',e=>{const b=e.target.closest('.v');if(b)say(vocab[+b.dataset.i][0])});
 
-$('joinBtn').addEventListener('click',()=>{$('joinNote').textContent='這是示範按鈕，正式網站會在這裡接上付款或會員系統。'});
 
 if(/^[A-Za-z0-9_-]{11}$/.test(MV.id)){
  const st=parseInt(MV.start,10)||0,en=parseInt(MV.end,10)||0;
