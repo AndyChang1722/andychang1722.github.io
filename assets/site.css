@@ -124,6 +124,7 @@ select{font:inherit;font-size:16px;min-height:44px;padding:6px 12px;border-radiu
 .v{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .v .k{font-size:18px;font-weight:700}
 .v .z{color:var(--soft);font-size:14px}
+.v .h{color:var(--soft);font-size:13px;margin-top:4px}
 
 /* members */
 .lock{position:relative;overflow:hidden}

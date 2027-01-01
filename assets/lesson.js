@@ -50,7 +50,7 @@ function renderZ(){$('examples').classList.toggle('hide-z',S.hideZ);$('toggleZ')
 $('toggleZ').addEventListener('click',()=>{S.hideZ=!S.hideZ;renderZ()});
 renderZ();
 
-$('vList').innerHTML=vocab.map((v,i)=>`<button type="button" class="v" data-i="${i}" style="text-align:left;font:inherit;color:inherit;cursor:pointer"><div class="k ko">${esc(v[0])}</div><div class="z">${esc(v[1])}</div></button>`).join('');
+$('vList').innerHTML=vocab.map((v,i)=>`<button type="button" class="v" data-i="${i}" style="text-align:left;font:inherit;color:inherit;cursor:pointer"><div class="k ko">${esc(v[0])}</div><div class="z">${esc(v[1])}</div>${v[2]?`<div class="h">漢字　${esc(v[2])}</div>`:''}</button>`).join('');
 $('vList').addEventListener('click',e=>{const b=e.target.closest('.v');if(b)say(vocab[+b.dataset.i][0])});
 
 if(/^[A-Za-z0-9_-]{11}$/.test(MV.id||'')){
